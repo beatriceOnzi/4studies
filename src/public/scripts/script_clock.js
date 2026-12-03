@@ -127,9 +127,9 @@ async function open_list() {
         data: table_data,
         layout: "fitColumns",
         columns: [
-            { title: "Clock In", field: "clockIn", hozAlign: "center", headerSort: false, editor: "input", validator: validate_datetime, cellEdited: edit_clockIn },
-            { title: "Clock Out", field: "clockOut", hozAlign: "center", headerSort: false, editor: "input", validator: validate_datetime, cellEdited: edit_clockOut },
-            { title: "Total Time", field: "time", hozAlign: "center", headerSort: false },
+            { title: "Clock In", field: "clockIn", headerHozAlign: "center", hozAlign: "center", headerSort: false, editor: "input", validator: validate_datetime, cellEdited: edit_clockIn },
+            { title: "Clock Out", field: "clockOut", headerHozAlign: "center", hozAlign: "center", headerSort: false, editor: "input", validator: validate_datetime, cellEdited: edit_clockOut },
+            { title: "Total Time", field: "time", headerHozAlign: "center", hozAlign: "center", headerSort: false },
         ],
         rowContextMenu:[
             {

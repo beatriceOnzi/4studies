@@ -67,7 +67,7 @@ function createLi(data, goalList) {
                 </g>
             </svg>
             <span class="flex-1 min-w-0 ${status ? 'line-through' : ''} group-has-[a:hover]:line-through group-has-[a:hover]:text-pink-darker group-has-[input:hover]:line-through"></span>
-            <a class="${type === 'weekly_goals' ? 'deleteWeeklyGoal' : 'deleteDailyGoal'} hover:cursor-pointer text-pink-darker text-opacity-0 hover:text-opacity-100 group-has-[span:hover]:text-opacity-100 no-underline text-3xl font-extrabold ml-1 leading-none">x</a>
+            <a class="${type === 'weekly_goals' ? 'deleteWeeklyGoal' : 'deleteDailyGoal'} hover:cursor-pointer text-pink-darker text-opacity-0 hover:text-opacity-100 group-has-[span:hover]:text-opacity-100 no-underline text-4xl font-extrabold ml-1 leading-none">x</a>
         </li>
     `;
 
