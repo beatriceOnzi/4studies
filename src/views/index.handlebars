@@ -59,9 +59,10 @@
                         </div>
                     
                         <textarea oninput="textarea_edited(this, {{ id }})"
-                             onkeydown="if(event.key === 'Tab') { event.preventDefault(); document.execCommand('insertText', false, '\t'); }"
-                            class="flex-1 min-h-0 w-full px-2 text-xl font-marck tracking-wide rounded-lg resize-none focus:outline-none
-                            focus:border-purple-light border-blue-medium/80 border-[1px] bg-black/10 focus:bg-black/15">{{ note }}</textarea>
+                            onkeydown="if(event.key === 'Tab') { event.preventDefault(); document.execCommand('insertText', false, '\t'); }"
+                            class="notes_texture flex-1 min-h-0 w-full px-2 text-xl font-marck tracking-wide rounded-lg resize-none focus:outline-none
+                            focus:border-purple-light border-blue-medium/80 border-[1px]">{{ note }}
+                        </textarea>
                         
                         <button
                             type="button"
