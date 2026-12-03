@@ -24,6 +24,14 @@
     width: 5px;
 }
 
+#buttons_list::-webkit-scrollbar {
+    scrollbar-width:thin
+}
+
+#table_box #clockIn_table .tabulator-tableholder {
+    overflow-x: hidden !important;
+}
+
 ::-webkit-scrollbar-track {
     background-color: rgba(54, 46, 129, 0.5);
     border-radius: 10px;

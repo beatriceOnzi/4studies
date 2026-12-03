@@ -2374,6 +2374,10 @@ video {
   overflow-y:auto
 }
 
+.\!overflow-x-hidden{
+  overflow-x:hidden !important
+}
+
 .overflow-x-hidden{
   overflow-x:hidden
 }
@@ -2384,10 +2388,6 @@ video {
 
 .overflow-y-clip{
   overflow-y:clip
-}
-
-.overflow-x-scroll{
-  overflow-x:scroll
 }
 
 .whitespace-nowrap{
@@ -2864,6 +2864,14 @@ video {
 
 ::-webkit-scrollbar {
   width: 5px;
+}
+
+#buttons_list::-webkit-scrollbar {
+  scrollbar-width:thin
+}
+
+#table_box #clockIn_table .tabulator-tableholder {
+  overflow-x: hidden !important;
 }
 
 ::-webkit-scrollbar-track {
