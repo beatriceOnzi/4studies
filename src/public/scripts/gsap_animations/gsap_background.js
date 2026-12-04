@@ -86,7 +86,7 @@ gsap.to("#cloud5", {
 });
 
 gsap.to("#mountains", {
-    y: -560,
+    y: -530,
     ease: "power3.out",
 
     scrollTrigger:{
@@ -182,7 +182,7 @@ gsap.to("#fog3", {
 });
 
 gsap.to("#tree", {
-    y: -880,
+    y: -900,
     ease: "power1.out",
 
     scrollTrigger:{
