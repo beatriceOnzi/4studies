@@ -7,6 +7,8 @@ import {
     msToHours
 } from './clock_utils.js';
 
+import { updateChart } from './script_graph.js';
+
 const clock_btn = document.getElementById('clock_button');
 const clock_text = document.getElementById('clock_time');
 const clockIn_list_btn = document.getElementById('clockIn_list_btn');
@@ -74,6 +76,7 @@ async function handle_clock_display(is_running) {
 function update_data(data) {
     clock_text.textContent = data.new_timeToday;
     hours_completed_text.textContent = data.new_totalHours;
+    updateChart()
 
     if (running_display) {
         clearInterval(running_display);
@@ -218,6 +221,9 @@ async function delete_clockIn(id) {
             id
         })
     });
+    
+    updateChart()
+
 }
 
 async function save_clock_out(timestamp) {

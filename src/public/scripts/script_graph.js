@@ -1,14 +1,16 @@
-async function renderChart() {
-    const response = await fetch("/get_all_TimeToday");
-    const data = await response.json();
+async function get_data() {
+    const response = await fetch("/get_all_TimeToday", { cache: "no-store" });
+    return formatData(await response.json());
+}
 
+function formatData(data) {
     const byDate = new Map(
         data.map(day => [day.today, day.timeInMsToday / 1000 / 60 / 60])
     );
 
     const sortedKeys = [...byDate.keys()].sort();
     const startDate = new Date(sortedKeys[0] + "T00:00:00Z");
-    
+
     const now = new Date();
     const endDate = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
 
@@ -20,32 +22,41 @@ async function renderChart() {
         hours.push(byDate.get(key) ?? 0);
     }
 
-    const weekStart = (iso) => {
-        const d = new Date(iso + "T00:00:00Z");
-        d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-        return d.toISOString().slice(0, 10);
-    };
-
     const weekMap = new Map();
     days.forEach((day, i) => {
         const key = weekStart(day);
         weekMap.set(key, (weekMap.get(key) ?? 0) + hours[i]);
     });
-    const weeks = [...weekMap.keys()];
-    const weekHours = [...weekMap.values()];
 
-    const modes = {
-        day:  { labels: days,  data: hours,     window: 30, title: "Hours per Day" },
-        week: { labels: weeks, data: weekHours, window: 12, title: "Hours per Week" }
+    return {
+        day:  { labels: days, data: hours, window: 30, title: "Hours per Day" },
+        week: { labels: [...weekMap.keys()], data: [...weekMap.values()], window: 12, title: "Hours per Week" }
     };
+}
+
+function weekStart(iso) {
+    const d = new Date(iso + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    return d.toISOString().slice(0, 10);
+}
+
+function formatDate(iso) {
+    const [year, month, day] = iso.split("-");
+    return `${day}-${month}-${year}`;
+}
+
+const yMax = (values) => Math.max(1, Math.ceil(Math.max(0, ...values)));
+
+async function renderChart() {
+    let data = await get_data();
     let currentMode = "day";
 
     const ctx = document.getElementById("graph").getContext("2d");
     const track = document.getElementById("scrollTrack");
     const thumb = document.getElementById("scrollThumb");
 
-    let WINDOW = modes.day.window;
-    let total = days.length;
+    let WINDOW = data.day.window;
+    let total = data.day.labels.length;
     let maxStart = Math.max(0, total - WINDOW);
     let start = maxStart;
 
@@ -64,10 +75,10 @@ async function renderChart() {
     const chart = new Chart(ctx, {
         type: "line",
         data: {
-            labels: days,
+            labels: data.day.labels,
             datasets: [{
                 label: "Hours",
-                data: hours,
+                data: data.day.data,
                 borderColor: "#df81d1",
                 fill: false,
                 tension: 0.4
@@ -78,7 +89,7 @@ async function renderChart() {
             responsive: true,
             plugins: {
                 legend: { display: false },
-                title: { display: true, text: "Hours per Day", color: "white", font: { family: "'My Soul', sans-serif", size: 24 } },
+                title: { display: true, text: data.day.title, color: "white", font: { family: "'My Soul', sans-serif", size: 24 } },
                 tooltip: {
                     callbacks: {
                         title: (items) => {
@@ -103,29 +114,22 @@ async function renderChart() {
                         maxRotation: 35,
                         minRotation: 35,
                         callback: function (value) {
-                            const label = this.getLabelForValue(value);
-                            const [, month, day] = label.split("-");
+                            const [, month, day] = this.getLabelForValue(value).split("-");
                             return `${day}/${month}`;
                         }
                     },
                     grid: { color: "rgba(255, 255, 255, 0.2)" }
                 },
-                                
                 y: {
                     min: 0,
-                    max: Math.ceil(Math.max(...hours)),
-                    ticks: { color: "white", font: { family: "'Italianno', sans-serif", size: 22 }},
+                    max: yMax(data.day.data),
+                    ticks: { color: "white", font: { family: "'Italianno', sans-serif", size: 22 } },
                     title: { display: true, text: "Hours", color: "white", font: { family: "'My Soul', sans-serif", size: 24 } },
                     grid: { color: "rgba(255, 255, 255, 0.2)" }
                 }
             }
         }
     });
-
-    function formatDate(iso) {
-        const [year, month, day] = iso.split("-");
-        return `${day}-${month}-${year}`;
-    };
 
     function updateThumb() {
         const trackW = track.clientWidth;
@@ -143,29 +147,38 @@ async function renderChart() {
         updateThumb();
     }
 
-    function applyMode(name) {
-    const m = modes[name];
-    currentMode = name;
+    function applyMode(name, newStart) {
+        const m = data[name];
+        currentMode = name;
 
-    WINDOW = m.window;
-    total = m.labels.length;
-    maxStart = Math.max(0, total - WINDOW);
-    start = maxStart; // começa mostrando o período mais recente
+        WINDOW = m.window;
+        total = m.labels.length;
+        maxStart = Math.max(0, total - WINDOW);
 
-    chart.data.labels = m.labels;
-    chart.data.datasets[0].data = m.data;
-    chart.options.plugins.title.text = m.title;
-    chart.options.scales.y.max = Math.ceil(Math.max(...m.data));
-    chart.options.scales.x.min = start;
-    chart.options.scales.x.max = Math.min(total - 1, start + WINDOW - 1);
+        chart.data.labels = m.labels;
+        chart.data.datasets[0].data = m.data;
+        chart.options.plugins.title.text = m.title;
+        chart.options.scales.y.max = yMax(m.data);
 
-    chart.update("none");
-    track.style.display = total > WINDOW ? "block" : "none";
-    updateThumb();
-}
+        setStart(newStart ?? maxStart);
+        track.style.display = total > WINDOW ? "block" : "none";
+        updateThumb();
+    }
 
-    const wrap = document.getElementById("mainDisplay"); // pai: só perspectiva
-    const card = document.getElementById("flipCard");    // o que gira
+    async function refresh() {
+        const newData = await get_data();
+
+        const wasAtEnd = start === maxStart;
+        const firstVisible = data[currentMode].labels[start];
+
+        data = newData;
+
+        const index = data[currentMode].labels.indexOf(firstVisible);
+        applyMode(currentMode, wasAtEnd || index < 0 ? undefined : index);
+    }
+
+    const wrap = document.getElementById("mainDisplay");
+    const card = document.getElementById("flipCard");
 
     gsap.set(wrap, { perspective: 1200 });
 
@@ -200,10 +213,9 @@ async function renderChart() {
         const thumbW = thumb.offsetWidth;
 
         const onMove = (ev) => {
-            const dx = ev.clientX - startX;
             const range = trackW - thumbW;
             if (range <= 0) return;
-            setStart(startIndex + (dx / range) * maxStart);
+            setStart(startIndex + ((ev.clientX - startX) / range) * maxStart);
         };
         const onUp = () => {
             thumb.removeEventListener("pointermove", onMove);
@@ -225,7 +237,13 @@ async function renderChart() {
         e.preventDefault();
         setStart(start + Math.sign(e.deltaY));
     }, { passive: false });
-    
+
+    return refresh;
 }
 
-renderChart();
+const chartReady = renderChart();
+
+export async function updateChart() {
+    const refresh = await chartReady;
+    await refresh();
+}
