@@ -212,8 +212,7 @@ gsap.to("#fore_grass", {
     scrollTrigger:{
         trigger:"#tree",
         start:"center top",
-        end:"+=200",
+        end:"+=300",
         scrub: 1,
-        markers: true
     }
 });
