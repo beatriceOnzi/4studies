@@ -15,7 +15,7 @@
                 <div id="clock" class="relative backdrop-blur-[2px] z-10 flex flex-col justify-center mt-4 pb-5 pt-2 w-[35rem] items-center font-medium text-white overflow-hidden bg-[linear-gradient(to_right,transparent_0%,rgba(35,27,76,0.7)_10%,rgba(35,27,76,0.7)_90%,transparent_100%)]">
                     <div class="text-lg font-marck tracking-[0.2rem] text-white/80 mt-2">Current Session</div>
                     <div id="clock_time" class="text-9xl -mt-8">{{data.time}}</div>
-                    <div id="clockIn_list_btn" class="text-xl tracking-widest cursor-pointer text-white/90 hover:text-purple-light">
+                    <div id="clockIn_list_btn" class="text-xl tracking-widest cursor-pointer text-purple-light/80 hover:text-purple-light">
                         View Clock In History
                     </div>
                 </div>
@@ -68,9 +68,9 @@
                             type="button"
                             onclick="delete_note(this, {{ id }})"
                             class="group flex items-center justify-center gap-1 mt-3 w-full py-1.5 rounded-lg 
-                                text-pink-light text-xl border border-pink-light/30 bg-transparent 
+                                text-purple-light text-xl border border-purple-light/30 bg-transparent 
                                 transition-all duration-200 font-soul font-medium
-                                hover:bg-pink-light/10 hover:border-pink-light active:scale-95">
+                                hover:bg-purple-light/10 hover:border-purple-light active:scale-95">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 mb-1">
                                 <g transform="translate(0 1.5)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
                                     <g class="origin-[3.5px_6px] transition-transform duration-200 group-hover:-rotate-[15deg]">
@@ -92,11 +92,11 @@
                         transition-[border-color,background-color,box-shadow] duration-300 ease-out
                         hover:border-purple-light hover:bg-opacity-60 hover:shadow-xl hover:shadow-purple-dark/30">
 
-                <span class="absolute top-[1.4rem] right-5 w-2.5 h-2.5 rounded-full bg-current text-pink-light shadow-[0_0_10px_3px_currentColor]"></span>
+                <span class="absolute top-[1.4rem] right-5 w-2.5 h-2.5 rounded-full bg-current text-purple-light shadow-[0_0_10px_3px_currentColor]"></span>
                 
                 <span class="flex items-center justify-center w-16 h-16 rounded-full text-gray-300
                             border-2 border-gray-400 transition-colors duration-300
-                            group-hover:border-pink-light group-hover:text-pink-light">
+                            group-hover:border-purple-light group-hover:text-purple-light">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2.5" stroke-linecap="round" class="w-7 h-7">
                         <path d="M12 5v14M5 12h14"/>
@@ -156,7 +156,7 @@
                             id="daily_goals_input"
                             type="text"
                             placeholder="New daily goal"
-                            class="w-full py-1.5 px-2 bg-transparent outline-none text-3xl font-medium tracking-[0.15em] text-white placeholder:text-gray-400"
+                            class="w-full py-1.5 px-2 bg-transparent outline-none text-3xl font-medium tracking-[0.15em] text-white placeholder:text-purple-light/80"
                         >
                     </div>
                 </div>
@@ -205,7 +205,7 @@
                             id="weekly_goals_input"
                             type="text"
                             placeholder="New weekly goal"
-                            class="w-full py-1.5 px-2 bg-transparent outline-none text-3xl font-medium tracking-[0.15em] text-white placeholder:text-gray-400"
+                            class="w-full py-1.5 px-2 bg-transparent outline-none text-3xl font-medium tracking-[0.15em] text-white placeholder:text-purple-light/80"
                         >
                     </div>
                 </div>
@@ -219,10 +219,8 @@
             <div id="flipCard" class="card relative backdrop-blur-[2px] py-1 px-2 pr-6 w-[45rem] max-w-[95vw] rounded-2xl">
                 <div id="chartWrap" class="relative w-full">
                     <canvas id="graph" class="block !w-full"></canvas>
-                    <div id="scrollTrack" class="absolute h-1 rounded bg-white/15">
-                        <div id="scrollThumb"
-                            class="absolute top-0 h-full rounded bg-pink-light active:cursor-grabbing touch-none">
-                        </div>
+                    <div id="scrollTrack" class="absolute overflow-x-auto overflow-y-hidden">
+                        <div id="scrollSpacer" class="h-px"></div>
                     </div>
                 </div>
                 <div class="edge absolute inset-y-0 left-0 w-[6%] z-10 cursor-pointer rounded-l-2xl transition-colors [@media(hover:hover)]:hover:bg-gradient-to-r from-pink-light/10 to-transparent"

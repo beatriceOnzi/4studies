@@ -53,7 +53,7 @@ async function renderChart() {
 
     const ctx = document.getElementById("graph").getContext("2d");
     const track = document.getElementById("scrollTrack");
-    const thumb = document.getElementById("scrollThumb");
+    const spacer = document.getElementById("scrollSpacer");
 
     let WINDOW = data.day.window;
     let total = data.day.labels.length;
@@ -68,7 +68,7 @@ async function renderChart() {
             track.style.width = (right - left) + "px";
             track.style.top = (bottom + 4) + "px";
             track.style.display = total > WINDOW ? "block" : "none";
-            updateThumb();
+            syncScroll();
         }
     };
 
@@ -131,12 +131,14 @@ async function renderChart() {
         }
     });
 
-    function updateThumb() {
-        const trackW = track.clientWidth;
-        const thumbW = Math.max(30, trackW * Math.min(1, WINDOW / total));
-        const ratio = maxStart === 0 ? 0 : start / maxStart;
-        thumb.style.width = thumbW + "px";
-        thumb.style.left = ratio * (trackW - thumbW) + "px";
+    function syncScroll() {
+        spacer.style.width = (total / WINDOW) * 100 + "%";
+        const range = track.scrollWidth - track.clientWidth;
+        if (range <= 0) return;
+
+        if (Math.round(track.scrollLeft / range * maxStart) !== start) {
+            track.scrollLeft = (start / maxStart) * range;
+        }
     }
 
     function setStart(newStart) {
@@ -144,8 +146,14 @@ async function renderChart() {
         chart.options.scales.x.min = start;
         chart.options.scales.x.max = Math.min(total - 1, start + WINDOW - 1);
         chart.update("none");
-        updateThumb();
     }
+
+    track.addEventListener("scroll", () => {
+        const range = track.scrollWidth - track.clientWidth;
+        if (range <= 0) return;
+        const index = Math.round(track.scrollLeft / range * maxStart);
+        if (index !== start) setStart(index);
+    });
 
     function applyMode(name, newStart) {
         const m = data[name];
@@ -161,8 +169,6 @@ async function renderChart() {
         chart.options.scales.y.max = yMax(m.data);
 
         setStart(newStart ?? maxStart);
-        track.style.display = total > WINDOW ? "block" : "none";
-        updateThumb();
     }
 
     async function refresh() {
@@ -203,35 +209,6 @@ async function renderChart() {
     document.querySelectorAll(".edge").forEach(el =>
         el.addEventListener("click", () => flipTo(Number(el.dataset.dir)))
     );
-
-    thumb.addEventListener("pointerdown", (e) => {
-        e.preventDefault();
-        thumb.setPointerCapture(e.pointerId);
-        const startX = e.clientX;
-        const startIndex = start;
-        const trackW = track.clientWidth;
-        const thumbW = thumb.offsetWidth;
-
-        const onMove = (ev) => {
-            const range = trackW - thumbW;
-            if (range <= 0) return;
-            setStart(startIndex + ((ev.clientX - startX) / range) * maxStart);
-        };
-        const onUp = () => {
-            thumb.removeEventListener("pointermove", onMove);
-            thumb.removeEventListener("pointerup", onUp);
-        };
-        thumb.addEventListener("pointermove", onMove);
-        thumb.addEventListener("pointerup", onUp);
-    });
-
-    track.addEventListener("pointerdown", (e) => {
-        if (e.target !== track) return;
-        const rect = track.getBoundingClientRect();
-        const thumbW = thumb.offsetWidth;
-        const x = e.clientX - rect.left - thumbW / 2;
-        setStart((x / (rect.width - thumbW)) * maxStart);
-    });
 
     ctx.canvas.addEventListener("wheel", (e) => {
         e.preventDefault();

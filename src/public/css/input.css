@@ -47,6 +47,28 @@
     border-radius: 10px;
 }
 
+#scrollTrack {
+    position: absolute;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+#scrollSpacer {
+    height: 1px;
+}
+
+#scrollTrack::-webkit-scrollbar {
+    height: 5px;
+}
+
+#scrollTrack::-webkit-scrollbar-thumb {
+    background: #F4EDFF;
+}
+
+#scrollTrack::-webkit-scrollbar-thumb:hover {
+    background: #df81d1;
+}
+
 .tabulator .tabulator-header{
     font-family: My Soul;
 }
