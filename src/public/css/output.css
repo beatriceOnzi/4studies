@@ -2454,7 +2454,7 @@ video {
 }
 
 .border-blue-medium\/80{
-  border-color:rgb(54 46 129 / 0.8)
+  border-color:rgb(57 50 120 / 0.8)
 }
 
 .border-gray-400{
@@ -2476,7 +2476,7 @@ video {
 
 .bg-blue-medium{
   --tw-bg-opacity:1;
-  background-color:rgb(54 46 129 / var(--tw-bg-opacity, 1))
+  background-color:rgb(57 50 120 / var(--tw-bg-opacity, 1))
 }
 
 .bg-current{
@@ -2509,8 +2509,8 @@ video {
   --tw-bg-opacity:0.7
 }
 
-.bg-\[linear-gradient\(to_right\2c transparent_0\%\2c rgba\(54\2c 46\2c 129\2c 0\.7\)_10\%\2c rgba\(54\2c 46\2c 129\2c 0\.7\)_90\%\2c transparent_100\%\)\]{
-  background-image:linear-gradient(to right,transparent 0%,rgba(54,46,129,0.7) 10%,rgba(54,46,129,0.7) 90%,transparent 100%)
+.bg-\[linear-gradient\(to_right\2c transparent_0\%\2c rgba\(57\2c 50\2c 120\2c 0\.7\)_10\%\2c rgba\(57\2c 50\2c 120\2c 0\.7\)_90\%\2c transparent_100\%\)\]{
+  background-image:linear-gradient(to right,transparent 0%,rgba(57,50,120,0.7) 10%,rgba(57,50,120,0.7) 90%,transparent 100%)
 }
 
 .bg-gradient-to-b{
@@ -2518,8 +2518,8 @@ video {
 }
 
 .from-blue-medium\/60{
-  --tw-gradient-from:rgb(54 46 129 / 0.6) var(--tw-gradient-from-position);
-  --tw-gradient-to:rgb(54 46 129 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-from:rgb(57 50 120 / 0.6) var(--tw-gradient-from-position);
+  --tw-gradient-to:rgb(57 50 120 / 0) var(--tw-gradient-to-position);
   --tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)
 }
 
@@ -2656,6 +2656,11 @@ video {
   line-height:2.25rem
 }
 
+.text-4xl{
+  font-size:2.25rem;
+  line-height:2.5rem
+}
+
 .text-9xl{
   font-size:8rem;
   line-height:1
@@ -2669,16 +2674,6 @@ video {
 .text-xl{
   font-size:1.25rem;
   line-height:1.75rem
-}
-
-.text-4xl{
-  font-size:2.25rem;
-  line-height:2.5rem
-}
-
-.text-5xl{
-  font-size:3rem;
-  line-height:1
 }
 
 .font-extrabold{
@@ -2857,7 +2852,7 @@ video {
   width:max-content;
   white-space:nowrap;
   border-radius:0.75rem;
-  background-color:rgb(54 46 129 / var(--tw-bg-opacity, 1));
+  background-color:rgb(57 50 120 / var(--tw-bg-opacity, 1));
   --tw-bg-opacity:0.7
 }
 

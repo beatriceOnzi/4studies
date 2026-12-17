@@ -16,7 +16,7 @@ module.exports = {
           darker: '#4F0C2F'
         },
         blue:{
-          medium: '#362E81',
+          medium: '#393278',
           dark:'#20113B'
         }
       },
