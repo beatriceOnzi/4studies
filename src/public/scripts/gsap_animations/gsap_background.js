@@ -204,3 +204,15 @@ gsap.to("#leaves", {
         scrub: 1
     }
 });
+
+gsap.to("#fore_grass", {
+    y: -300,
+    ease: "power1.out",
+
+    scrollTrigger:{
+        trigger:"#tree",
+        start:"center top",
+        end:"+=300",
+        scrub: 1,
+    }
+});
