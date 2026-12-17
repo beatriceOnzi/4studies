@@ -60,7 +60,7 @@
                     
                         <textarea oninput="textarea_edited(this, {{ id }})"
                             onkeydown="if(event.key === 'Tab') { event.preventDefault(); document.execCommand('insertText', false, '\t'); }"
-                            class="notes_texture flex-1 min-h-0 w-full px-2 text-xl font-marck tracking-wide rounded-lg resize-none focus:outline-none
+                            class="paper_texture flex-1 min-h-0 w-full px-2 text-xl font-marck tracking-wide rounded-lg resize-none focus:outline-none
                             focus:border-purple-light border-blue-medium/80 border-[1px]">{{ note }}
                         </textarea>
                         
@@ -146,7 +146,7 @@
                         {{/each}}
                     </ul>
 
-                    <div class="flex items-center mt-3 px-2 rounded-lg border border-blue-medium/80 bg-black/10 focus-within:bg-black/15 focus-within:border-purple-light transition-colors">
+                    <div class="paper_texture flex items-center mt-3 px-2 rounded-lg border border-blue-medium/80 bg-black/10 focus-within:bg-black/15 focus-within:border-purple-light transition-colors">
                         <svg data-type="daily_goals" xmlns="http://www.w3.org/2000/svg" class="mx-1 text-gray-400 check_icon_size shrink-0" viewBox="0 0 24 24">
                             <g id="not_completed" fill="currentColor">
                                 <path d="M5 21q-.825 0-1.413-.588T3 19V5q0-.825.588-1.413T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.588 1.413T19 21H5Zm0-2h14V5H5v14Z"/>
@@ -195,7 +195,7 @@
                         {{/each}}
                     </ul>
 
-                    <div class="flex items-center mt-3 px-2 rounded-lg border border-blue-medium/80 bg-black/10 focus-within:bg-black/15 focus-within:border-purple-light transition-colors">
+                    <div class="paper_texture flex items-center mt-3 px-2 rounded-lg border border-blue-medium/80 bg-black/10 focus-within:bg-black/15 focus-within:border-purple-light transition-colors">
                         <svg data-type="weekly_goals" xmlns="http://www.w3.org/2000/svg" class="mx-1 text-gray-400 check_icon_size shrink-0" viewBox="0 0 24 24">
                             <g id="not_completed" fill="currentColor">
                                 <path d="M5 21q-.825 0-1.413-.588T3 19V5q0-.825.588-1.413T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.588 1.413T19 21H5Zm0-2h14V5H5v14Z"/>
