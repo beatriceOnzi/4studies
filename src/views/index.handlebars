@@ -173,7 +173,7 @@
                     <ul id="weeklyGoalsList" class="flex-1 min-h-0 list-none overflow-y-auto pr-1 space-y-1">
                         {{#each data.weekly_goals}}
                             <li data-id="{{ id }}" class="flex items-start group rounded-lg px-1 py-0.5 hover:bg-white/5 transition-colors font-medium text-3xl text-wrap tracking-[0.15em] {{#if this.status }}text-pink-light{{else}}text-white{{/if}}">
-                                <svg data-type="weekly_goals" xmlns="http://www.w3.org/2000/svg" class="group-has-[a:hover]:text-pink-darker mt-1.5 mx-2 check_icon_size shrink-0 cursor-pointer"
+                                <svg data-type="weekly_goals" xmlns="http://www.w3.org/2000/svg" class="group-has-[a:hover]:text-pink-medium mt-1.5 mx-2 check_icon_size shrink-0 cursor-pointer"
                                     viewBox="0 0 24 24"
                                     onclick="change_status_goal({{ id }}, this)">
                                 {{#if this.status }}
@@ -187,10 +187,10 @@
                                     </g>
                                 {{/if}}
                                 </svg>
-                                <span class="flex-1 min-w-0 {{#if this.status }}line-through{{/if}} group-has-[a:hover]:line-through group-has-[a:hover]:text-pink-darker group-has-[input:hover]:line-through">
+                                <span class="flex-1 min-w-0 {{#if this.status }}line-through{{/if}} group-has-[a:hover]:line-through group-has-[a:hover]:text-pink-medium group-has-[input:hover]:line-through">
                                     {{ this.weekly_goals }}
                                 </span>
-                                <a class="deleteWeeklyGoal hover:cursor-pointer text-pink-darker text-opacity-0 hover:text-opacity-100 group-has-[span:hover]:text-opacity-100 no-underline text-4xl font-extrabold ml-1 leading-none">x</a>
+                                <a class="deleteWeeklyGoal hover:cursor-pointer text-pink-medium text-opacity-0 hover:text-opacity-100 group-has-[span:hover]:text-opacity-100 no-underline text-4xl font-extrabold ml-1 leading-none">x</a>
                             </li>
                         {{/each}}
                     </ul>
