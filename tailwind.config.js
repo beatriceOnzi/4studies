@@ -6,7 +6,7 @@ module.exports = {
        colors: {
         white: '#F4EDFF',
         purple:{
-          light: '#C18CED',
+          light: '#D08CED',
           dark: '#282161',
         },
         pink:{

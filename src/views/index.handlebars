@@ -68,9 +68,9 @@
                             type="button"
                             onclick="delete_note(this, {{ id }})"
                             class="group flex items-center justify-center gap-1 mt-3 w-full py-1.5 rounded-lg 
-                                text-purple-light text-xl border border-purple-light/30 bg-transparent 
+                                text-pink-light text-xl border border-pink-light/30 bg-transparent 
                                 transition-all duration-200 font-soul font-medium
-                                hover:bg-purple-light/10 hover:border-purple-light active:scale-95">
+                                hover:bg-pink-light/10 hover:border-pink-light active:scale-95">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 mb-1">
                                 <g transform="translate(0 1.5)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
                                     <g class="origin-[3.5px_6px] transition-transform duration-200 group-hover:-rotate-[15deg]">
@@ -124,7 +124,7 @@
                     <ul id="dailyGoalsList" class="flex-1 min-h-0 list-none overflow-y-auto pr-1 space-y-1">
                         {{#each data.daily_goals}}
                             <li data-id="{{ id }}" class="flex items-start group rounded-lg px-1 py-0.5 hover:bg-white/5 transition-colors font-medium text-3xl text-wrap tracking-[0.15em] {{#if this.status }}text-pink-light{{else}}text-white{{/if}}">
-                                <svg data-type="daily_goals" xmlns="http://www.w3.org/2000/svg" class="group-has-[a:hover]:text-pink-darker mt-1.5 mx-2 check_icon_size shrink-0 cursor-pointer"
+                                <svg data-type="daily_goals" xmlns="http://www.w3.org/2000/svg" class="group-has-[a:hover]:text-pink-medium mt-1.5 mx-2 check_icon_size shrink-0 cursor-pointer"
                                     viewBox="0 0 24 24"
                                     onclick="change_status_goal({{ id }}, this)">
                                 {{#if this.status }}
@@ -138,10 +138,10 @@
                                     </g>
                                 {{/if}}
                                 </svg>
-                                <span class="flex-1 min-w-0 {{#if this.status }}line-through{{/if}} group-has-[a:hover]:line-through group-has-[a:hover]:text-pink-darker group-has-[input:hover]:line-through">
+                                <span class="flex-1 min-w-0 {{#if this.status }}line-through{{/if}} group-has-[a:hover]:line-through group-has-[a:hover]:text-pink-medium group-has-[input:hover]:line-through">
                                     {{ this.daily_goals }}
                                 </span>
-                                <a class="deleteDailyGoal hover:cursor-pointer text-pink-darker text-opacity-0 hover:text-opacity-100 group-has-[span:hover]:text-opacity-100 no-underline text-4xl font-extrabold ml-1 leading-none">x</a>
+                                <a class="deleteDailyGoal hover:cursor-pointer text-pink-medium text-opacity-0 hover:text-opacity-100 group-has-[span:hover]:text-opacity-100 no-underline text-4xl font-extrabold ml-1 leading-none">x</a>
                             </li>
                         {{/each}}
                     </ul>
