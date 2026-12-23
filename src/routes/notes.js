@@ -8,6 +8,8 @@ const {
   create_daily_goal,
   toggleState_dailyGoals,
   toggleState_weeklyGoals,
+  edit_daily_goal,
+  edit_weekly_goal
 } = require("../services/goals_service");
 
 const {
@@ -31,8 +33,12 @@ router.post("/daily_goals/switch/:id", async (req, res) => {
   res.json(new_state);
 });
 
+router.post("/daily_goals/edit/:id", async (req, res) => {
+  await edit_daily_goal(req.params.id, req.body.text)
+});
+
 router.delete("/daily_goals/:id", async (req, res) => {
-  delete_daily_goal(req.params.id)
+  await delete_daily_goal(req.params.id)
 });
 
 
@@ -48,8 +54,12 @@ router.post("/weekly_goals/switch/:id", async (req, res) => {
   res.json(new_state);
 });
 
+router.post("/weekly_goals/edit/:id", async (req, res) => {
+  await edit_weekly_goal(req.params.id, req.body.text)
+});
+
 router.delete("/weekly_goals/:id", async (req, res) => {
-  delete_weekly_goal(req.params.id)
+  await delete_weekly_goal(req.params.id)
 });
 
 // -- Notes --

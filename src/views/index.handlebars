@@ -138,7 +138,7 @@
                                     </g>
                                 {{/if}}
                                 </svg>
-                                <span class="flex-1 min-w-0 {{#if this.status }}line-through{{/if}} group-has-[a:hover]:line-through group-has-[a:hover]:text-pink-medium group-has-[input:hover]:line-through">
+                                <span data-id={{ this.id }} data-type="daily_goals" contenteditable="true" class="daily_goal flex-1 focus:outline-none min-w-0 {{#if this.status }}line-through{{/if}} group-has-[a:hover]:line-through group-has-[a:hover]:text-pink-medium group-has-[input:hover]:line-through">
                                     {{ this.daily_goals }}
                                 </span>
                                 <a class="deleteDailyGoal hover:cursor-pointer text-pink-medium text-opacity-0 hover:text-opacity-100 group-has-[span:hover]:text-opacity-100 no-underline text-4xl font-extrabold ml-1 leading-none">x</a>
@@ -187,7 +187,7 @@
                                     </g>
                                 {{/if}}
                                 </svg>
-                                <span class="flex-1 min-w-0 {{#if this.status }}line-through{{/if}} group-has-[a:hover]:line-through group-has-[a:hover]:text-pink-medium group-has-[input:hover]:line-through">
+                                <span contenteditable="true" class="flex-1 focus:outline-none min-w-0 {{#if this.status }}line-through{{/if}} group-has-[a:hover]:line-through group-has-[a:hover]:text-pink-medium group-has-[input:hover]:line-through">
                                     {{ this.weekly_goals }}
                                 </span>
                                 <a class="deleteWeeklyGoal hover:cursor-pointer text-pink-medium text-opacity-0 hover:text-opacity-100 group-has-[span:hover]:text-opacity-100 no-underline text-4xl font-extrabold ml-1 leading-none">x</a>

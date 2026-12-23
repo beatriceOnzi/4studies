@@ -78,6 +78,29 @@ async function toggleState_weeklyGoals(id) {
     return goal.status;
 }
 
+async function edit_daily_goal(id, new_text) {
+    let goal = await get_daily_goal_by_id(id)
+    if (!goal) return;
+
+    goal.daily_goals = new_text;
+
+    await goal.save()
+
+    return goal.daily_goals
+}
+
+async function edit_weekly_goal(id, new_text) {
+    let goal = await get_weekly_goal_by_id(id)
+    if (!goal) return;
+
+    goal.weekly_goals = new_text;
+
+    await goal.save()
+
+    return goal.weekly_goals
+}
+
+
 module.exports = {
     get_daily_goals,
     get_weekly_goals,
@@ -86,5 +109,7 @@ module.exports = {
     create_daily_goal,
     create_weekly_goal,
     toggleState_dailyGoals,
-    toggleState_weeklyGoals
+    toggleState_weeklyGoals,
+    edit_daily_goal,
+    edit_weekly_goal
 }

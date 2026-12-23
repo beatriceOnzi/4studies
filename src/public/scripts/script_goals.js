@@ -3,7 +3,6 @@ const weeklyGoalsList = document.querySelector('#weeklyGoalsList');
 const weekly_goal_input = document.querySelector('#weekly_goals_input');
 const daily_goal_input = document.querySelector('#daily_goals_input');
 
-
 weekly_goal_input.addEventListener('keydown', async (event) => {
     if (event.key !== 'Enter') 
         return;
@@ -14,7 +13,6 @@ weeklyGoalsList.addEventListener('click', async (event) => {
         return;
     deleteGoal(event, weeklyGoalsList);
 });
-
 
 daily_goal_input.addEventListener('keydown', async (event) => {
     if (event.key !== 'Enter') 
@@ -27,6 +25,8 @@ dailyGoalsList.addEventListener('click', async (event) => {
         return;
     deleteGoal(event, dailyGoalsList);
 })
+
+dailyGoalsList.addEventListener('input', handle_edit_goal);
 
 function getServerURL(goal_type, action){
     if (goal_type == 'weeklyGoalsList') {
@@ -46,6 +46,7 @@ function getServerURL(goal_type, action){
         }
     }
 }
+
 function createLi(data, goalList) {
     let type = null
     if (goalList.id == 'dailyGoalsList'){
@@ -79,6 +80,30 @@ function createLi(data, goalList) {
     });
 
     return li;
+}
+
+function handle_edit_goal(e) { 
+    if (e.target.matches('span')) {
+        const textContent = e.target.textContent.trim();
+        edit_goal(e.target, textContent)
+    }
+}
+
+async function edit_goal(span, textContent) {
+    const type = span.dataset.type;
+    const id = span.dataset.id;
+    const response = await fetch(`/${type}/edit/${id}`, {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+            text: textContent
+        })
+    });
 }
 
 async function newGoal(goalInput, goalList) {
@@ -119,11 +144,7 @@ async function change_status_goal(id, el){
 
         headers: {
             'Content-Type': 'application/json'
-        },
-
-        body: JSON.stringify({
-            id
-        })
+        }
     });
 
     update_visualy_status_goal(el)
