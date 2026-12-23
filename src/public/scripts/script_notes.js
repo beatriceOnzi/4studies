@@ -9,9 +9,9 @@ async function new_note() {
 }
 
 async function textarea_edited(noteElement, id) {
-    clearTimeout(timeout);
+    clearTimeout(goals_timeout);
 
-    timeout = setTimeout(() => {
+    goals_timeout = setTimeout(() => {
         saveNote(noteElement, id);
     }, 1000);
 }
@@ -56,7 +56,6 @@ async function save_note_title(element, id){
 
 async function delete_note(noteElement, id) {
     if (!id) {
-        console.log(id, "dkadoa")
         return
     }
 

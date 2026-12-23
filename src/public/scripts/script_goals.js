@@ -3,7 +3,7 @@ const weeklyGoalsList = document.querySelector('#weeklyGoalsList');
 const weekly_goal_input = document.querySelector('#weekly_goals_input');
 const daily_goal_input = document.querySelector('#daily_goals_input');
 
-let timeout;
+let goals_timeout;
 
 weekly_goal_input.addEventListener('keydown', async (event) => {
     if (event.key !== 'Enter') 
@@ -87,10 +87,10 @@ function createLi(data, goalList) {
 }
 
 function handle_edit_goal(e) {
-    clearTimeout(timeout);
+    clearTimeout(goals_timeout);
 
     if (e.target.matches('span')) {
-        timeout = setTimeout(() => {
+        goals_timeout = setTimeout(() => {
             const textContent = e.target.textContent.trim();
             edit_goal(e.target, textContent)
         }, 800);
