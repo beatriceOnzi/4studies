@@ -3,11 +3,14 @@ const weeklyGoalsList = document.querySelector('#weeklyGoalsList');
 const weekly_goal_input = document.querySelector('#weekly_goals_input');
 const daily_goal_input = document.querySelector('#daily_goals_input');
 
+let timeout;
+
 weekly_goal_input.addEventListener('keydown', async (event) => {
     if (event.key !== 'Enter') 
         return;
     newGoal(weekly_goal_input, weeklyGoalsList)
 });
+
 weeklyGoalsList.addEventListener('click', async (event) => {
     if (!event.target.classList.contains('deleteWeeklyGoal'))
         return;
@@ -27,6 +30,7 @@ dailyGoalsList.addEventListener('click', async (event) => {
 })
 
 dailyGoalsList.addEventListener('input', handle_edit_goal);
+weeklyGoalsList.addEventListener('input', handle_edit_goal);
 
 function getServerURL(goal_type, action){
     if (goal_type == 'weeklyGoalsList') {
@@ -82,10 +86,14 @@ function createLi(data, goalList) {
     return li;
 }
 
-function handle_edit_goal(e) { 
+function handle_edit_goal(e) {
+    clearTimeout(timeout);
+
     if (e.target.matches('span')) {
-        const textContent = e.target.textContent.trim();
-        edit_goal(e.target, textContent)
+        timeout = setTimeout(() => {
+            const textContent = e.target.textContent.trim();
+            edit_goal(e.target, textContent)
+        }, 800);
     }
 }
 

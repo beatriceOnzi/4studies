@@ -1,6 +1,6 @@
 const form = document.querySelector('#notes_form');
 
-let timeoutId;
+let timeout;
 
 async function new_note() {
     const response = await fetch('/notes/new');
@@ -9,9 +9,9 @@ async function new_note() {
 }
 
 async function textarea_edited(noteElement, id) {
-    clearTimeout(timeoutId);
+    clearTimeout(timeout);
 
-    timeoutId = setTimeout(() => {
+    timeout = setTimeout(() => {
         saveNote(noteElement, id);
     }, 1000);
 }
